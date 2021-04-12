@@ -2,4 +2,6 @@
 
 [[Use Cases]]
 
+[[Changelog]]
+
 [[Other Info]]
