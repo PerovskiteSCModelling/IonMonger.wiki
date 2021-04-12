@@ -14,6 +14,8 @@ This model can be expected to be valid provided that:
 - the minority carrier densities in the TLs have a negligible effect on the potential, and
 - there are negligible losses due to recombination occurring at the metal/TL interfaces.
 
+This version also adds one new plotting script called `plot_dstrbns.m`.
+
 
 # v1.1
 
