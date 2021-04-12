@@ -1,3 +1,22 @@
+# v1.1
+
+This version makes the following updates to the code:
+
+1. **Split calculation of SRH recombination rates**  --- Calculation of the SRH recombination rates is improved by separating the calculation into three parts to ensure that the denominator is always well-behaved (never too small) and hence preventing numerical errors relating to division by very small numbers.
+
+2. **Add ability to simulate cell with immobile ions**  --- Allow the user to set the ion diffusion coefficient `DI` equal to zero, in order to simulate a cell in which the ions are immobile.
+
+3. **Update the `Jac` matrix to allow `R` to depend on `P`** --- Update the dependencies in `Jac` to allow the bulk recombination rate `R` to depend on the ion vacancy density `P`, as well as the carrier concentrations `n` and `p`.
+
+4. **Update the way that the open-circuit voltage (Voc) is located** --- This update aims to improve the way in which initial conditions for simulations starting from open-circuit are computed, particularly for simulations that begin in the dark. When the protocol starts with no illumination, open-circuit is assumed to be located at 0V. Under illumination, `find_Voc` now searches for the Voc by increasing the voltage from 0V, rather than decreasing the voltage from the built-in voltage `Vbi`. A second attempt is then made to refine the solution subject to a stricter `AbsTol`.
+
+5. **Add Auger recombination term** --- Add a term for Auger recombination to the bulk recombination rate in the perovskite, along with an extra plotting script which can be used to check and compare the rates of the different types of bulk recombination. The Auger recombination rate is implemented as:
+
+`R_Auger(n,p)  =  Augn * n * (n * p - n_i^2) + Augp * p * (n * p - n_i^2)  =  (Augn * n+Augp * p)(n * p - n_i^2)`
+
+where `Augn` and `Augp` are the Auger coefficients in m^6/s. This choice ensures that R = 0 when n * p = n_i^2. The values of the new parameters `Augn` and `Augp` need to be specified in the parameters file, otherwise they are set to zero for backwards compatibility.
+
+
 # v1.0
 
 This is the first open-source release of the perovskite solar cell simulation tool IonMonger.
