@@ -10,6 +10,8 @@ The code has been used in the following publications:
 
 - The authors of this code published an investigation into how material properties of the transport layers affect perovskite solar cell performance in [Energy & Environmental Science](https://doi.org/10.1039/C8EE01576G), while based at the Universities of Southampton, Bath and Portsmouth.
 
+- The paper accompanying the release of this code is published in the [Journal of Computational Electronics](https://link.springer.com/article/10.1007/s10825-019-01396-2).
+
 ### 2020
 
 - Dr Nicola Courtier (University of Southampton, UK) used the code to study the interpretation of ideality factors for perovskite solar cells and verify a simplified model for steady-state operation, published in [Physical Review Applied](https://doi.org/10.1103/PhysRevApplied.14.024031).
