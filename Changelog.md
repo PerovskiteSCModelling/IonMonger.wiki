@@ -1,4 +1,26 @@
-# v1.2 - unpublished
+# v1.3 - forthcoming
+
+This version adds:
+
+1. the ability to simulate external series and shunt (or parallel) resistance to the model, and
+2. analytic Jacobians to speed up the computations.
+
+To include series and/or shunt resistance in a simulation, the user needs to specifiy values for the series resistance `Rs` and/or shunt resistance `Rp` as well as the cell area `Acell` in `parameters.m`. If these values are not specified, they are set equal to their ideal values: `Rs = 0` and `Rp = Inf`.
+
+To take account of the parasitic resistances, two adjustments to the drift-diffusion model are necessary. Firstly, the potential difference across the PSC, imposed via the boundary conditions on the electric potential, must be made to take account of the voltage across the resistor in series. We choose to make the adjustment to the boundary condition at the right-hand contact, therefore the boundary condition on the dimensionless electric potential at the HTL/metal contact is modified from:
+
+`phiH = -(Vbi-Vap)/2` to `phiH = -(Vbi-Vap)/2-V_Rs`
+
+where V_Rs denotes the voltage across the resistor in series. Secondly, the current losses due to shunt resistance must be subtracted from the output current density J(t). This modification is applied in both `calculate_currents.m` and `find_Voc.m` and corresponds to changing:
+
+`J = J_PSC` to `J = J_PSC - V_Rp / (Acell * Rp)`
+
+where J_PSC is the current density across the PSC and V_Rp is the voltage across the PSC. Note that the expression used to compute J_PSC neglects the displacement current, however the displacement current can be expected to be very small at the contacts because the electric potential is almost flat.
+
+The addition of explicit functions for the Jacobian enables Matlab's `ode15s` and `fsolve` to run more efficiently. All expressions are given exactly except the derivatives of the nonlinear recombination rates (`R`, `Rl` and `Rr`) which are replaced with finite difference approximations of these derivatives. Matlab's `ode15s` typically uses finite difference approximations to estimate all the derivatives in the Jacobian (flagged by JPattern). So, by using finite difference approximations only for the recombination rates and the exact expressions for all the other entries, the code with the analytic Jacobian is faster than before, the same accuracy, and can still cope with any functional form for each of the recombination rates (as specified in nondimensionalise.m).
+
+
+# v1.2 - development branch
 
 This version adds the ability to simulate energy band offsets between the TLs and metal contacts, by changing the outer boundary conditions on the majority carrier densities in the TLs. This change introduces the new parameters `Ect` and `Ean`, namely the cathode and anode workfunctions, which may now be varied independently.
 
