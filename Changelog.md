@@ -1,4 +1,4 @@
-# v1.3 - forthcoming
+# v1.3 - in development
 
 This version adds:
 
@@ -20,7 +20,7 @@ where J_PSC is the current density across the PSC and V_Rp is the voltage across
 The addition of explicit functions for the Jacobian enables Matlab's `ode15s` and `fsolve` to run more efficiently. All expressions are given exactly except the derivatives of the nonlinear recombination rates (`R`, `Rl` and `Rr`) which are replaced with finite difference approximations of these derivatives. Matlab's `ode15s` typically uses finite difference approximations to estimate all the derivatives in the Jacobian (flagged by JPattern). So, by using finite difference approximations only for the recombination rates and the exact expressions for all the other entries, the code with the analytic Jacobian is faster than before, the same accuracy, and can still cope with any functional form for each of the recombination rates (as specified in nondimensionalise.m).
 
 
-# v1.2 - development branch
+# v1.2
 
 This version adds the ability to simulate energy band offsets between the TLs and metal contacts, by changing the outer boundary conditions on the majority carrier densities in the TLs. This change introduces the new parameters `Ect` and `Ean`, namely the cathode and anode workfunctions, which may now be varied independently.
 
