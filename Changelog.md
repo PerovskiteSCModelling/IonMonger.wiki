@@ -22,7 +22,7 @@ The addition of explicit functions for the Jacobian enables Matlab's `ode15s` an
 
 # v1.2
 
-This version adds the ability to simulate energy band offsets between the TLs and metal contacts, by changing the outer boundary conditions on the majority carrier densities in the TLs. This change introduces the new parameters `Ect` and `Ean`, namely the cathode and anode workfunctions, which may now be varied independently.
+This version adds the ability to simulate energy band offsets between the TLs and metal contacts, by changing the outer boundary conditions on the majority carrier densities in the TLs. This change introduces the new (optional) parameters `Ect` and `Ean`, namely the cathode and anode workfunctions, which may now be varied independently.
 
 Only one modification of the model is required and this is to switch the outer boundary conditions on the majority carrier density in each transport layer to:
 
