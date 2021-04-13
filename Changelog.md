@@ -31,6 +31,8 @@ Only one modification of the model is required and this is to switch the outer b
 
 where `gcE` is the effective conduction band DoS in the ETL, `Ect` is the workfunction of the cathode, `EcE` is the conduction band edge in the ETL, `gvH` is the effective valence band DoS in the HTL, `EvH` is the valence band edge in the HTL, `Ean` is the workfunction of the anode, and `VT` is the thermal voltage. So, the only new parameters are the metal workfunctions `Ect` and `Ean` which need to be specified in the parameters file, otherwise they are set to `EfE` and `EfH`, respectively, for backwards compatibility.
 
+The built-in voltage is then set equal to the difference between the metal workfunctions `Ect-Ean`, rather than `EfE-EfH`.
+
 This model can be expected to be valid provided that:
 - the majority carrier densities in the TLs remain low enough that the use of Boltzmann statistics is valid (approximately, this requires n < gcE/20 and p < gvH/20, or a gap of more than 3kBT between the quasi-Fermi level and the band edge),
 - the minority carrier densities in the TLs have a negligible effect on the potential, and
