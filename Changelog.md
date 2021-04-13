@@ -1,4 +1,4 @@
-# v1.3 - in development
+# v1.3 - development branch
 
 This version adds:
 
