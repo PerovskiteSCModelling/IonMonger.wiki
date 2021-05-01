@@ -1,3 +1,10 @@
+# v1.4 - upcoming changes
+
+In this version, the charge carrier densities in the perovskite layer (`n` and `p`) are rescaled to improve the performance of the code at low light intensities. Previously, as stated in the [release paper](https://link.springer.com/article/10.1007/s10825-019-01396-2), the electron concentrations in both the electron transport layer (ETL) and the perovskite layer were nondimensionalised with respect to the effective doping density in the ETL and, similarly, the hole concentrations in the hole transport layer (HTL) and the perovskite layer were nondimensionalised with respect to the effective doping density in the HTL. To address numerical issues associated with small values of the carrier concentrations in the perovskite layer, the electron concentration `n` is now nondimensionalised with respect to `n0 = kE*dE` and the hole concentration `p` with respect to `p0 = kH*dH`. The scaling of the carrier concentrations in the transport layers (`nE` and `pH`) remains unchanged. Corresponding changes are required in the definitions of the following dimensionless parameters: `delta`, `chi`, `Tion`, `sigma`, `Kp`, `Kn`, and all of those that specify the dimensionless recombination rates. These changes do not require the user to modify the input parameters, because the nondimensionalisation is handled automatically by `nondimensionalise.m`, and the solution variables are rescaled prior to output in `numericalsolver.m`.
+
+In addition, two tests are added to assist developers in checking compatibility and consistency between the original version of the code and future versions. The first is a regression test that compares the output of an example simulation with data produced by the original code. The second is an integration test that checks that the current code runs successfully for two different experimental protocols that make use of different subroutines.
+
+
 # v1.3 - development branch
 
 This version adds:
@@ -11,11 +18,11 @@ To take account of the parasitic resistances, two adjustments to the drift-diffu
 
 `phiH = -(Vbi-Vap)/2` to `phiH = -(Vbi-Vap)/2-V_Rs`
 
-where V_Rs denotes the voltage across the resistor in series. Secondly, the current losses due to shunt resistance must be subtracted from the output current density J(t). This modification is applied in both `calculate_currents.m` and `find_Voc.m` and corresponds to changing:
+where V_Rs denotes the voltage across the resistor in series. Note that `V_Rs = 0` at open-circuit. Secondly, the current losses due to shunt resistance must be subtracted from the output current density J(t). This modification is applied in both `calculate_currents.m` and `find_Voc.m` and corresponds to changing:
 
 `J = J_PSC` to `J = J_PSC - V_Rp / (Acell * Rp)`
 
-where J_PSC is the current density across the PSC and V_Rp is the voltage across the PSC. Note that the expression used to compute J_PSC neglects the displacement current, however the displacement current can be expected to be very small at the contacts because the electric potential is almost flat.
+where J_PSC is the current density across the PSC and V_Rp is the voltage across the PSC. Note that the expression used to compute J_PSC neglects the displacement current, however the displacement current can be expected to be very small at the contacts because the electric potential is almost flat. The small contribution from the ionic current is now included in the calculation.
 
 The addition of explicit functions for the Jacobian enables Matlab's `ode15s` and `fsolve` to run more efficiently. All expressions are given exactly except the derivatives of the nonlinear recombination rates (`R`, `Rl` and `Rr`) which are replaced with finite difference approximations of these derivatives. Matlab's `ode15s` typically uses finite difference approximations to estimate all the derivatives in the Jacobian (flagged by JPattern). So, by using finite difference approximations only for the recombination rates and the exact expressions for all the other entries, the code with the analytic Jacobian is faster than before, the same accuracy, and can still cope with any functional form for each of the recombination rates (as specified in nondimensionalise.m).
 
