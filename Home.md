@@ -6,4 +6,8 @@ This code can be used to simulate the internal state of a PSC over time. The thr
 
 The first version of this code [v1.0](https://github.com/PerovskiteSCModelling/IonMonger/releases/tag/v1.0) was created at the University of Southampton in 2016. The details of subsequent changes are listed in the [Changelog](https://github.com/PerovskiteSCModelling/IonMonger/wiki/Changelog). See [AUTHORS](https://github.com/PerovskiteSCModelling/IonMonger/blob/master/AUTHORS.md) for a list of contributors to date. When using this code, please cite the release paper published in the [Journal of Computational Electronics](https://link.springer.com/article/10.1007/s10825-019-01396-2) by using the [citation.bib](https://github.com/PerovskiteSCModelling/IonMonger/blob/master/citation.bib) file.
 
-Please refer to the list of contents on the right to find more information about this code, or take a look at the [Code Dependency Graph](https://github.com/PerovskiteSCModelling/IonMonger/blob/master/Code/CodeDependencyGraph.png) to see how the code is structured.
+Please refer to the list of contents on the right to find out more about this code, or take a look at the [Code Dependency Graph](https://github.com/PerovskiteSCModelling/IonMonger/blob/master/Code/CodeDependencyGraph.png) to see how the code is structured.
+
+### Contact us
+
+If you have questions, feedback or simply want to connect with other users, please join our new Slack community! Launched in May 2021. Follow this link to sign up: https://join.slack.com/t/perovskitescmodelling/shared_invite/zt-q51flyog-KCxed~m9hX_cijghKPGHIg
