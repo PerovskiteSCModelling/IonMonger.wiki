@@ -12,4 +12,4 @@ Please refer to the list of contents on the right to find out more about this co
 
 ### Contact us
 
-If you have questions, feedback or simply want to connect with other users, please join our new Slack community! Launched in May 2021. Follow this link to sign up: https://join.slack.com/t/perovskitescmodelling/shared_invite/zt-q51flyog-KCxed~m9hX_cijghKPGHIg
+If you have questions, feedback or simply want to connect with other users, please join our Slack community! Launched in May 2021. Follow this link to sign up: https://join.slack.com/t/perovskitescmodelling/shared_invite/zt-q51flyog-KCxed~m9hX_cijghKPGHIg
