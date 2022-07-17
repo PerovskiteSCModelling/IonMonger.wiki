@@ -22,7 +22,7 @@ The code has been used in the following publications:
 
 ### 2021
 
-- A number of different groups used IonMonger for research published in [Solar RRL](http://doi.org/10.1002/solr.202100219), [ChemPlusChem](https://doi.org/10.1002/cplu.202100233), [Physica Status Solidi A:](https://doi.org/10.1002/pssa.202100472), [Journal of Applied Physics](https://doi.org/10.1063/5.0065983), and [Solar RRL](https://doi.org/10.1002/solr.202100772).
+- A number of different groups used IonMonger for research published in [Solar RRL](http://doi.org/10.1002/solr.202100219), [ChemPlusChem](https://doi.org/10.1002/cplu.202100233), [Physica Status Solidi A](https://doi.org/10.1002/pssa.202100472), [Journal of Applied Physics](https://doi.org/10.1063/5.0065983), and [Solar RRL](https://doi.org/10.1002/solr.202100772).
 
 ### 2022
 
