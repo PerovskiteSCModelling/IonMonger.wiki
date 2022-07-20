@@ -1,3 +1,10 @@
+# v1.5
+
+This is the final stable version of version 1 of the code. This version fixes a bug in the SRH interface recombination rates that were causing non-zero open-circuit voltages in the dark. There are also two new abilities:
+
+1. calculation and plotting of energy levels via `plot_bands.m`, and
+2. smooth Beer-Lambert generation profiles for light that includes a range of wavelengths, created in `generation_profile.m` by integrating an absorption coefficient spectrum versus photon energy and designed to replace the default generation rate which models a single wavelength of light.
+
 # v1.4
 
 This update includes:
