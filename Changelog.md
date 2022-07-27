@@ -1,4 +1,4 @@
-# v2.0
+# v2.0 (Upcoming)
 
 The second major iteration of IonMonger includes the following (optional) additions to the charge transport model:
 * Non-Boltzmann statistical models for carriers in the transport layers, including Fermi-Dirac, Gauss-Fermi, and the ability to define one's own model, and
