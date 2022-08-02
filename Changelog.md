@@ -13,7 +13,7 @@ The following analysis and post-processing tools have also been added:
 * `animate_sections.m`, a function that generates a video displaying the evolution of key simulation variables over part or all of a simulation.
 * `IonMonger_import.py`, a Python function for importing an IonMonger solution file into a Python environment and unpacking the data for plotting or further analysis.
 
-Detailed descriptions of these additions can be found in the v2.0 code release paper (under review).
+Detailed descriptions of these additions will be made available in the v2.0 code release paper.
 
 # v1.5
 
