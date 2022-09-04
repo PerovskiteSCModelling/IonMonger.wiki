@@ -26,6 +26,6 @@ The code has been used in the following publications:
 
 ### 2022
 
-- So far... [Solar RRL](https://doi.org/10.1002/solr.202200050), [Journal of Computational Electronics](https://doi.org/10.1007/s10825-021-01827-z), [Physica Status Solidi A](https://doi.org/10.1002/pssa.202200262), [Physical Chemistry Chemical Physics](https://doi.org/10.1039/D2CP01338J).
+- So far... [Solar RRL](https://doi.org/10.1002/solr.202200050), [Journal of Computational Electronics](https://doi.org/10.1007/s10825-021-01827-z), [Physica Status Solidi A](https://doi.org/10.1002/pssa.202200262), [Physical Chemistry Chemical Physics](https://doi.org/10.1039/D2CP01338J), [Energy Technology](https://doi.org/10.1002/ente.202200507).
 
 We are excited to hear about any forthcoming work that uses IonMonger, please let us know via our Slack community!
